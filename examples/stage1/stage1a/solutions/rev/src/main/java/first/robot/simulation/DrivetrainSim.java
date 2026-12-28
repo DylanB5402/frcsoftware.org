@@ -68,12 +68,14 @@ public class DrivetrainSim {
     OnboardIMUSim.setYaw(m_driveSim.getHeading().getRadians());
 
     leftEncoderSim.setPosition(
-        UnitConversions.radiansToRotations(m_driveSim.getLeftPosition() / kWheelRadiusMeters * kGearRatio));
+        UnitConversions.radiansToRotations(
+            m_driveSim.getLeftPosition() / kWheelRadiusMeters * kGearRatio));
     leftEncoderSim.setVelocity(
         UnitConversions.radiansPerSecondToRotationsPerMinute(
             m_driveSim.getLeftVelocity() / kWheelRadiusMeters * kGearRatio));
     rightEncoderSim.setPosition(
-        UnitConversions.radiansToRotations(m_driveSim.getRightPosition() / kWheelRadiusMeters * kGearRatio));
+        UnitConversions.radiansToRotations(
+            m_driveSim.getRightPosition() / kWheelRadiusMeters * kGearRatio));
     rightEncoderSim.setVelocity(
         UnitConversions.radiansPerSecondToRotationsPerMinute(
             m_driveSim.getRightVelocity() / kWheelRadiusMeters * kGearRatio));
@@ -90,8 +92,8 @@ public class DrivetrainSim {
         "MotorVelocity", RadiansPerSecond.of(m_driveSim.getRightVelocity() * linearToMotorRatio));
     leftMotorTable.log("MotorVoltage", Volts.of(leftMotorVoltage));
     rightMotorTable.log("MotorVoltage", Volts.of(rightMotorVoltage));
-    leftMotorTable.log("MotorSupplyCurrent", Amps.of(m_driveSim.getLeftCurrentDraw()));
-    rightMotorTable.log("MotorSupplyCurrent", Amps.of(m_driveSim.getRightCurrentDraw()));
+    leftMotorTable.log("MotorCurrent", Amps.of(m_driveSim.getLeftMotorCurrent()));
+    rightMotorTable.log("MotorCurrent", Amps.of(m_driveSim.getRightMotorCurrent()));
   }
 
   public void setPose(Pose2d pose) {
