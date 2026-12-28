@@ -15,6 +15,7 @@ import org.wpilib.command3.Trigger;
 import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.drive.DifferentialDrive;
 import org.wpilib.framework.OpModeRobot;
+import org.wpilib.hardware.bus.CANPort;
 
 public class SpotTheErrorPt2 {
   private final DifferentialDrive differentialDrive = null;
@@ -78,7 +79,7 @@ public class SpotTheErrorPt2 {
   // [triggerUpdatesBug]
   public class Arm implements Mechanism {
     private double target = 0;
-    private final TalonFX motor = new TalonFX(0, CANBus.systemcore(0));
+    private final TalonFX motor = new TalonFX(0, new CANBus(CANPort.CAN_S0));
     private final Trigger hasNotHitTarget =
         new Trigger(() -> motor.getPosition().getValueAsDouble() < target);
 
