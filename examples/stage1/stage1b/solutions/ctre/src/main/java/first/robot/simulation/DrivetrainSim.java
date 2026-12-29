@@ -86,8 +86,8 @@ public class DrivetrainSim {
     rightMotorTable.log("MotorVelocityRPS", rightTalon.getVelocity().getValue());
     leftMotorTable.log("MotorVoltage", leftTalon.getMotorVoltage().getValue());
     rightMotorTable.log("MotorVoltage", rightTalon.getMotorVoltage().getValue());
-    leftMotorTable.log("MotorSupplyCurrent", leftTalon.getSupplyCurrent().getValue());
-    rightMotorTable.log("MotorSupplyCurrent", rightTalon.getSupplyCurrent().getValue());
+    leftMotorTable.log("MotorCurrent", leftTalon.getSupplyCurrent().getValue());
+    rightMotorTable.log("MotorCurrent", rightTalon.getSupplyCurrent().getValue());
   }
 
   public void setPose(Pose2d pose) {

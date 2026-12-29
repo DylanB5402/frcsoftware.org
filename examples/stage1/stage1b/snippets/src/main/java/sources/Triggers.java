@@ -68,7 +68,7 @@ class Triggers {
     // [timedRobotExample]
     class Robot extends TimedRobot {
       @Override
-      public void autonomousInit() {
+      public void autonomousStart() {
         Scheduler.getDefault().schedule(myAutonomousCommand());
       }
     }
